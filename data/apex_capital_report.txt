@@ -1,0 +1,28 @@
+Apex Capital Management - Q4 2025 Global Market & Portfolio Strategy Report
+Document ID: ACM-Q4-2025-STRAT
+Date: December 31, 2025
+
+1. Macroeconomic Overview & Asset Allocation:
+The global macroeconomic environment in Q4 2025 has been characterized by persistent, sticky inflation in the Eurozone and a stabilizing labor market in the United States. Our baseline scenario anticipates a "soft landing" engineered by the Federal Reserve, leading us to maintain a neutral weighting on global equities while slightly overweighting short-duration fixed income. Total Assets Under Management (AUM) across all Apex Capital portfolios reached $142.5 Billion at the close of the quarter.
+
+2. Global Equities Strategy:
+Within our primary equity funds, we have executed a strategic rotation. 
+- Technology Sector: Exposure was reduced by 4.5%. While AI infrastructure remains a core holding, valuations have reached historic premiums. We took profits on top-tier semiconductor equities.
+- Healthcare Sector: We increased our weighting by 6.2%, specifically targeting European biopharmaceuticals due to favorable regulatory approvals in the oncology space.
+- Emerging Markets: Our Asian equity desk initiated a new $250M position in Indian renewable energy infrastructure, driven by new state-level tax subsidies.
+
+3. Fixed Income, Credit & FX Derivatives:
+Credit markets have shown signs of spread tightening. Our flagship Global Credit Fund (GCF) transitioned 12% of its portfolio from High Yield (HY) corporate bonds to Investment Grade (IG) sovereign debt to lower our overall volatility profile. 
+Regarding FX Derivatives: The Euro depreciation trend continued. We expanded our currency forward contracts to hedge against further EUR/USD downside, increasing our total FX hedge exposure to $85M. We also executed cross-currency swaps totaling $30M to manage Yen-denominated liabilities.
+
+4. Liquidity & Cash Position:
+Overall portfolio liquidity remains highly robust. Our Total Cash position currently sits at 6.8% of total holdings. This elevated cash level is a deliberate, tactical move resulting from recent liquidations in the European energy market, ensuring we have dry powder ready to deploy if Q1 2026 presents distressed asset opportunities.
+
+5. Risk Management & Global Compliance:
+The compliance landscape has grown increasingly complex this quarter. 
+- EMIR (European Market Infrastructure Regulation): All Q4 derivative trades were successfully reconciled and reported via the Hopscotch API pipeline with zero discrepancies. 
+- ASIC (Australian Securities and Investments Commission): We underwent a routine audit of our Sydney-based algorithmic trading desk. No regulatory breaches were detected, and all execution latency logs were verified.
+- SEC (Securities and Exchange Commission): We successfully filed our 13F documentation ahead of schedule. Internal risk models show our Value at Risk (VaR) at a 99% confidence interval remains within the targeted 1.2% threshold.
+
+6. ESG (Environmental, Social, and Governance) Initiatives:
+Apex Capital remains committed to sustainable investing. In Q4, we divested $120M from legacy thermal coal assets, reallocating those funds into the Apex Green Energy Transition Fund. Our portfolio carbon footprint has decreased by 8% year-over-year.
