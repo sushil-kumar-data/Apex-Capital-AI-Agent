@@ -1,24 +1,30 @@
-# 🏦 Enterprise Financial RAG Copilot
+# 🏦 Apex Capital AI Agent: Enterprise RAG Pipeline
 
-## 📌 Architecture Overview
-This project is a localized Retrieval-Augmented Generation (RAG) pipeline designed for Institutional Asset Management. It solves the "dark data" problem in finance by allowing analysts to query dense, multi-page Quarterly Strategy Reports (QSRs), Compliance Logs (EMIR/ASIC), and Portfolio Exposure metrics using natural language. 
+## 📌 Executive Summary
+A production-ready, Agentic Retrieval-Augmented Generation (RAG) system built for the financial sector. This Copilot utilizes a LangGraph agentic router to intelligently decide whether to query a local Vector Database (for proprietary institutional reports) or search the live web (for real-time stock prices), all while enforcing strict compliance guardrails.
 
-By utilizing mathematical semantic search rather than traditional keyword matching, the Copilot can instantly aggregate specific financial metrics (e.g., AUM, FX Derivative exposure, Sector rotations) across massive documents with zero hallucination.
-
-## ⚙️ The Tech Stack (Decoupled & Model-Agnostic)
-* **Orchestration:** LangChain
-* **Vector Database:** ChromaDB (Local equivalent to Databricks Vector Search)
-* **Embeddings Model:** HuggingFace `all-MiniLM-L6-v2` (Sentence Transformers)
-* **Inference Engine (LLM):** Meta Llama-3.3 (70B) via Groq API (Hot-swappable architecture)
-* **Language:** Python 3.13
-
-## 🧠 Pipeline Execution Flow
-1. **Data Ingestion:** Raw unstructured financial reports are ingested and processed through a `RecursiveCharacterTextSplitter` to optimize context windows.
-2. **Vectorization:** Text chunks are translated into high-dimensional vectors capturing semantic financial meaning.
-3. **Storage:** Vectors are stored in a persistent local ChromaDB instance.
-4. **Retrieval & Generation:** User queries undergo semantic search to extract the highest-relevance context chunks. The context is injected into a strict system prompt and processed by Llama-3.3 to generate a mathematically grounded, highly professional summary.
+## 🏗️ Architecture & Tech Stack
+* **Orchestration Framework:** LangChain & LangGraph (`create_react_agent`)
+* **Large Language Model (LLM):** Llama-3.3-70b-versatile (via Groq API for ultra-low latency)
+* **Vector Database:** ChromaDB (Persistent local storage)
+* **Embeddings:** HuggingFace (`all-MiniLM-L6-v2`)
+* **Live Web Tool:** DuckDuckGo Search API
+* **Frontend UI:** Streamlit
 
 ## 🚀 Key Enterprise Features
-* **Strict Context Bounding:** The LLM is strictly instructed via prompt engineering to output *"I do not have that information"* if the data is not in the vector store, completely eliminating financial hallucination risk.
-* **API Redundancy:** The architecture is designed to be model-agnostic, allowing for instant hot-swapping between Google Gemini, OpenAI, or open-source models (Llama) in the event of vendor quota exhaustion.
-* **Data Privacy:** Embedding generation happens 100% locally on-device, ensuring proprietary client data is never leaked during the vectorization phase.
+1. **Intelligent Tool Routing:** The Agent autonomously reads the user query and selects the appropriate tool (Local DB vs. Live Web).
+2. **Stateful Conversational Memory:** Implemented message-passing via LangGraph to eliminate "LLM Amnesia," allowing the bot to handle complex, multi-turn follow-up questions.
+3. **Strict Compliance Guardrails:** System prompts are engineered with a "Syntax Firewall" and strict domain boundaries. The bot will outright refuse prompt-injection attacks and non-financial queries to ensure zero corporate liability.
+4. **Zero-Hallucination Tool Calling:** LLM temperature is locked to `0.0` to ensure mathematically precise internal JSON tool execution.
+
+## 🧪 Validated Test Cases
+* **Deep Local Retrieval:** Successfully extracts specific YoY growth metrics from complex 100+ page BCG Capital Markets PDF reports.
+* **Contextual Recall:** Capable of summarizing drivers for specific financial metrics referenced multiple turns prior in the chat history.
+* **Real-Time Data:** Successfully routes out to the internet to fetch current ticker prices (e.g., NVDA, MSFT) when data falls outside the local context window.
+
+## 💻 Run Locally
+1. Clone the repository.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Add your Groq API key to a `.env` file (`GROQ_API_KEY=your_key`).
+4. Run the ingestion script to populate ChromaDB: `python 3_ingest.py`
+5. Launch the UI: `python -m streamlit run 5_app.py`
